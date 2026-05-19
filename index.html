@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te excluyeron sin que te dieras cuenta</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap');
+
+  :root {
+    --negro: #1a1814;
+    --tierra: #8B4513;
+    --arena: #f5f0e8;
+    --verde-manglar: #2d5a27;
+    --coral: #c94a2a;
+    --gris-suave: #e8e4dc;
+    --gris-texto: #4a4540;
+    --acento: #d4872a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--arena);
+    color: var(--negro);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  .portada {
+    background: var(--negro);
+    color: var(--arena);
+    padding: 72px 48px 64px;
+    position: relative;
+    overflow: hidden;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .portada::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg, transparent, transparent 60px,
+      rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px
+    );
+  }
+
+  .portada-etiqueta {
+    font-family: 'Source Serif 4', serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: 24px;
+  }
+
+  .portada h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    color: var(--arena);
+  }
+
+  .portada h1 em { font-style: italic; color: var(--acento); }
+
+  .portada-bajada {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245, 240, 232, 0.7);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  .portada-linea { width: 60px; height: 2px; background: var(--acento); margin-bottom: 16px; }
+  .portada-pie { font-size: 12px; color: rgba(245,240,232,0.4); font-style: italic; }
+
+  .contenido { max-width: 680px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--gris-suave); }
+  section:last-of-type { border-bottom: none; }
+
+  .seccion-numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px; font-weight: 900;
+    color: var(--gris-suave); line-height: 1; margin-bottom: -8px;
+  }
+
+  .seccion-etiqueta {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--acento); font-weight: 600; margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 36px); font-weight: 700;
+    line-height: 1.2; margin-bottom: 24px; color: var(--negro);
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; margin: 40px 0 12px; color: var(--negro);
+  }
+
+  p { margin-bottom: 20px; color: var(--gris-texto); }
+
+  .pullquote {
+    border-left: 4px solid var(--acento);
+    margin: 36px 0; padding: 4px 0 4px 28px;
+  }
+
+  .pullquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-style: italic; font-weight: 700;
+    line-height: 1.4; color: var(--negro); margin-bottom: 0;
+  }
+
+  .pullquote .fuente {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px; font-style: normal; font-weight: 300;
+    color: var(--gris-texto); margin-top: 10px; display: block;
+  }
+
+  .mecanismo {
+    background: white; border: 1px solid var(--gris-suave);
+    border-top: 4px solid var(--coral);
+    padding: 28px 28px 24px; margin: 28px 0; position: relative;
+  }
+
+  .mecanismo-num {
+    position: absolute; top: -18px; left: 24px;
+    background: var(--coral); color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 700; padding: 3px 12px; letter-spacing: 1px;
+  }
+
+  .mecanismo h3 { margin-top: 8px; margin-bottom: 10px; font-size: 18px; color: var(--negro); }
+  .mecanismo p { font-size: 16px; margin-bottom: 12px; }
+
+  .mecanismo .ejemplo {
+    background: var(--gris-suave); padding: 12px 16px;
+    font-size: 15px; font-style: italic; color: var(--gris-texto);
+    border-left: 3px solid var(--acento);
+  }
+
+  .mecanismo .ref-inline {
+    font-size: 13px; color: var(--acento);
+    margin-top: 8px; display: block; font-style: normal;
+  }
+
+  .paralelo {
+    background: var(--verde-manglar); color: var(--arena);
+    padding: 36px; margin: 36px 0;
+  }
+
+  .paralelo-titulo {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(245,240,232,0.6); margin-bottom: 12px;
+  }
+
+  .paralelo p { color: rgba(245,240,232,0.9); font-size: 16px; }
+  .paralelo strong { color: var(--arena); }
+
+  .acciones { background: white; border: 1px solid var(--gris-suave); padding: 32px; margin-top: 28px; }
+
+  .accion-item {
+    display: flex; gap: 20px; padding: 16px 0;
+    border-bottom: 1px solid var(--gris-suave); align-items: flex-start;
+  }
+
+  .accion-item:last-child { border-bottom: none; }
+
+  .accion-icono {
+    width: 36px; height: 36px; background: var(--verde-manglar); color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+    font-family: 'Playfair Display', serif; font-weight: 700;
+  }
+
+  .accion-texto strong { display: block; font-family: 'Playfair Display', serif; font-size: 16px; margin-bottom: 4px; color: var(--negro); }
+  .accion-texto span { font-size: 15px; color: var(--gris-texto); }
+
+  /* REFERENCIAS */
+  .referencias {
+    background: var(--negro); color: var(--arena);
+    padding: 48px 48px 40px;
+  }
+
+  .referencias h2 {
+    font-family: 'Playfair Display', serif; font-size: 22px;
+    color: var(--arena); margin-bottom: 28px; font-weight: 700;
+  }
+
+  .ref-categoria {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--acento); margin: 24px 0 10px; font-weight: 600;
+  }
+
+  .ref-item {
+    font-size: 14px; color: rgba(245,240,232,0.75);
+    margin-bottom: 10px; padding-left: 16px;
+    border-left: 2px solid rgba(212,135,42,0.3);
+    line-height: 1.6;
+  }
+
+  .ref-item a { color: var(--acento); text-decoration: none; }
+  .ref-item a:hover { text-decoration: underline; }
+  .cierre {
+    background: var(--negro); color: var(--arena);
+    padding: 64px 48px; text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .cierre h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 42px); font-weight: 900;
+    color: var(--arena); line-height: 1.2; margin-bottom: 20px;
+  }
+
+  .cierre h2 em { font-style: italic; color: var(--acento); }
+  .cierre p { color: rgba(245,240,232,0.7); max-width: 520px; margin: 0 auto 16px; font-size: 17px; }
+  .cierre-firma { margin-top: 40px; font-size: 13px; color: rgba(245,240,232,0.3); letter-spacing: 2px; text-transform: uppercase; }
+
+  @media print {
+    .portada { min-height: auto; }
+    section, .mecanismo { break-inside: avoid; }
+  }
+
+  @media (max-width: 600px) {
+    .portada { padding: 48px 24px 40px; }
+    .contenido { padding: 0 20px; }
+    .cierre, .referencias { padding: 48px 24px; }
+    .acciones, .mecanismo { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="portada-linea"></div>
+  <p class="portada-etiqueta">Ciudadanía y territorio · Mayo 2026</p>
+  <h1>Te excluyeron<br>sin que<br><em>te dieras cuenta</em></h1>
+  <p class="portada-bajada">Cómo los grandes proyectos turísticos usan el lenguaje técnico, los plazos imposibles y los laberintos legales para tomar decisiones sobre tu territorio — sin ti.</p>
+  <p class="portada-pie">Un artículo de reflexión ciudadana · Para compartir libremente</p>
+</div>
+
+<!-- SECCIÓN I: NOMBRAR -->
+<div class="contenido">
+<section>
+  <div class="seccion-numero">I</div>
+  <p class="seccion-etiqueta">Nombrar — Lo que está pasando</p>
+  <h2>Un pueblo de 2,600 personas. Un parque para 21,000 turistas al día.</h2>
+
+  <p>Mahahual es un pueblo de pescadores en la costa sur de Quintana Roo. Sus calles no tienen drenaje. La luz se va con frecuencia. El agua potable escasea. Y sin embargo, en julio de 2025, la empresa de cruceros Royal Caribbean compró los terrenos del único muelle del pueblo y anunció que construirá ahí un parque acuático con toboganes de 60 metros, playas artificiales, doce restaurantes y veinticuatro bares — capaz de recibir a 21,000 visitantes por día.</p>
+
+  <p>El pueblo tiene 2,600 habitantes.</p>
+
+  <p>El proyecto se llama "Perfect Day". Se ubicará sobre 107 hectáreas de selva y manglar, a unos kilómetros del segundo arrecife de coral más grande del mundo. La propia empresa reconoció en su Manifestación de Impacto Ambiental — el documento oficial que presentó ante el gobierno — que los daños al ecosistema serán <strong>permanentes, irreversibles, acumulativos y sinérgicos.</strong></p>
+
+  <div class="pullquote">
+    <p>"Los impactos son permanentes e irreversibles."</p>
+    <span class="fuente">— Manifestación de Impacto Ambiental en modalidad Regional (MIA-R) presentada por Royal Caribbean ante Semarnat, 2025. Citada en análisis de El Financiero (18 dic. 2025) y Greenpeace México (feb. 2026).</span>
+  </div>
+
+  <p>Y aun así, en enero de 2026, comenzaron a construir. Sin tener el permiso ambiental. Sin haber completado el proceso legal. Las maquinarias entraron al manglar, lo rellenaron, lo compactaron. La Profepa los clausuró. Rompieron los sellos de clausura. Siguieron construyendo.</p>
+
+  <p>¿Cómo es posible que esto ocurra? ¿Cómo puede una empresa extranjera entrar a destruir un ecosistema protegido por ley, frente a una comunidad que se opone — y avanzar de todas formas?</p>
+
+  <p>La respuesta no está en la corrupción solamente. Está en algo más sutil y más difícil de ver: <strong>los mecanismos con que el poder excluye a los ciudadanos del proceso de decisión, sin que nadie viole una sola regla de manera obvia.</strong></p>
+</section>
+
+<!-- SECCIÓN II: PROBLEMATIZAR -->
+<section>
+  <div class="seccion-numero">II</div>
+  <p class="seccion-etiqueta">Problematizar — ¿Cómo funciona la exclusión?</p>
+  <h2>Cinco formas de decirte que sí puedes participar — y hacer que no puedas.</h2>
+
+  <p>Esto no es un artículo de denuncia. Es un artículo para entender. Porque si no entendemos cómo funciona la exclusión, no podemos defendernos de ella. Y la exclusión ciudadana rara vez llega con una prohibición explícita. Llega disfrazada de proceso, de tecnicismo, de procedimiento.</p>
+
+  <div class="mecanismo">
+    <div class="mecanismo-num">Mecanismo 1</div>
+    <h3>El idioma que no hablas</h3>
+    <p>La Manifestación de Impacto Ambiental (MIA) que Royal Caribbean presentó ante el gobierno tiene 642 páginas. Está escrita en lenguaje técnico-ambiental especializado: índices de biodiversidad, modelados hidrodinámicos, coordenadas georreferenciadas, nomenclatura taxonómica. La ley dice que cualquier ciudadano puede "participar" en la consulta pública — pero para hacerlo con peso técnico real, necesitas leer y responder ese documento.</p>
+    <p>Un pescador de Mahahual conoce ese manglar mejor que cualquier consultor. Sabe qué especies anidan ahí, cuándo cambian las corrientes, qué pasó cuando dragaron el muelle hace quince años. Pero ese conocimiento no "cuenta" en el proceso formal, porque no viene en el formato que el proceso reconoce.</p>
+    <div class="ejemplo">En la consulta pública de Perfect Day se recibieron más de 14,000 opiniones ciudadanas. El proceso siguió avanzando.</div>
+    <span class="ref-inline">Fuente: Semarnat, comunicado oficial 12 mayo 2026; Pie de Página, 16 mayo 2026.</span>
+  </div>
+
+  <div class="mecanismo">
+    <div class="mecanismo-num">Mecanismo 2</div>
+    <h3>El tiempo que no tienes</h3>
+    <p>Los cambios de uso de suelo que permitieron el proyecto se aprobaron en menos de tres semanas. La sesión del cabildo municipal fue de noche. Sin convocatoria pública previa. Sin debate.</p>
+    <p>La comunidad no tuvo tiempo de organizarse, de contratar abogados, de leer los documentos, de entender lo que estaba pasando. Para cuando la gente supo, el proceso ya había avanzado varios pasos. El tiempo es un recurso, y como todos los recursos, está desigualmente distribuido. Royal Caribbean tiene equipos jurídicos trabajando en este proyecto desde hace años. La comunidad de Mahahual tiene que vivir, pescar y criar a sus hijos mientras intenta entender qué es un "cambio de uso de suelo en modalidad exprés".</p>
+    <div class="ejemplo">Las reglas del proceso "cumplen" con los plazos legales mínimos. Nadie viola nada de manera obvia. Pero los plazos mínimos no son suficientes para una participación real.</div>
+    <span class="ref-inline">Fuente: Pie de Página, "Royal Caribbean avanza en Mahahual", 16 mayo 2026.</span>
+  </div>
+
+  <div class="mecanismo">
+    <div class="mecanismo-num">Mecanismo 3</div>
+    <h3>El laberinto legal como filtro</h3>
+    <p>Cuando la organización civil DMAS interpuso un amparo para detener el proyecto, un tribunal federal lo desechó. No porque el daño al manglar fuera mentira. No porque los argumentos ambientales fueran inválidos. Sino porque la organización "no acreditó interés legítimo" — su sede legal no estaba en Mahahual — y porque la demanda se presentó "fuera de plazo".</p>
+    <p>El fondo del asunto — ¿va a destruirse un ecosistema protegido por la ley? — nunca fue analizado. El filtro procesal lo impidió.</p>
+    <div class="ejemplo">Royal Caribbean tiene abogados corporativos especializados en derecho ambiental mexicano. Las comunidades tienen organizaciones civiles con presupuestos mínimos que aprenden las reglas mientras el juego ya está en curso.</div>
+    <span class="ref-inline">Fuente: Expansión Política, "Tras resolución, proyecto Perfect Day reabre debate ambiental", 5 mayo 2026.</span>
+  </div>
+
+  <div class="mecanismo">
+    <div class="mecanismo-num">Mecanismo 4</div>
+    <h3>El árbitro que ya no es neutral</h3>
+    <p>El Estado debería ser el árbitro entre el interés de la empresa y el de la comunidad. Pero ¿qué pasa cuando el director del instituto gubernamental que promovió el proyecto se convierte, meses después, en el presidente de Royal Caribbean México?</p>
+    <p>Eso es lo que ocurrió con Ari Adler Brotman: pasó de ser director del IDEFIN (Instituto para el Desarrollo y Financiamiento de Quintana Roo) — la institución que impulsó el proyecto con recursos públicos — a encabezar la empresa que lo construye.</p>
+    <div class="ejemplo">Cuando el que aprueba y el que construye son la misma persona con distinto cargo, la "revisión independiente" es una ficción.</div>
+    <span class="ref-inline">Fuente: Pie de Página, 16 mayo 2026; Reportur, 5 agosto 2025.</span>
+  </div>
+
+  <div class="mecanismo">
+    <div class="mecanismo-num">Mecanismo 5</div>
+    <h3>La participación que ya no cambia nada</h3>
+    <p>Este es el más difícil de ver porque se parece mucho a la democracia real. Existe la consulta pública. Existen los plazos. Existe el proceso. Pero si el resultado ya está en gran parte decidido por los acuerdos entre la empresa, el gobierno estatal y el gobierno municipal, la consulta no es participación: es legitimación.</p>
+    <p>En 1969, la urbanista estadounidense Sherry Arnstein publicó lo que se convertiría en la referencia académica mundial sobre este problema: la <em>Escalera de la Participación Ciudadana</em>. Su argumento central es que la participación no es una sola cosa: hay ocho peldaños, y los más bajos tienen nombre propio — <strong>manipulación</strong>, <strong>terapia</strong>, <strong>consulta simbólica</strong>. En estos peldaños el ciudadano es convocado, escuchado, incluso contado en estadísticas — pero el poder no se mueve. Arnstein los llamó participación <em>tokenista</em>: la apariencia de incluir sin ceder nada real.</p>
+    <p>El caso de Mahahual es un ejemplo casi de manual del peldaño que Arnstein llamó <strong>consulta</strong>: se reciben 14,000 opiniones ciudadanas, se cumple el trámite, y el proceso sigue sin que esas voces cambien una sola condición del proyecto. Paulo Freire diría que esto no libera — administra la exclusión con apariencia democrática. Arnstein diría que ni siquiera es participación: es tokenismo institucionalizado.</p>
+
+    <div class="pullquote" style="margin: 16px 0 8px;">
+      <p style="font-size:18px;">"Nadie libera a nadie, nadie se libera solo: los hombres se liberan en comunión."</p>
+      <span class="fuente" style="color: var(--gris-texto);">— Paulo Freire. <em>Pedagogía del oprimido</em>. Tierra Nueva / Siglo XXI, 1970. Cap. 2.</span>
+    </div>
+
+    <div class="ejemplo">Una comunidad que grita en 14,000 opiniones y ve el proyecto avanzar de todas formas no está participando. Está siendo usada para validar una decisión que ya se tomó sin ella.</div>
+
+    <div class="pullquote" style="margin: 20px 0 8px;">
+      <p style="font-size:20px;">Al poder no le asusta el pueblo que sufre.<br>Le asusta el pueblo que entiende.</p>
+    </div>
+    <span class="ref-inline">Fuente: Arnstein, S. (1969). "A Ladder of Citizen Participation". Journal of the American Planning Association, 35(4), 216-224. Semarnat, comunicado 12 mayo 2026; Milenio, cronología del caso, 18 mayo 2026.</span>
+  </div>
+
+  <div class="pullquote">
+    <p>El sistema no está roto. Está funcionando exactamente como fue diseñado — solo que no fue diseñado para ti.</p>
+  </div>
+</section>
+
+<!-- PARALELO -->
+<section style="border-bottom: none; padding-bottom: 0;">
+  <div class="paralelo">
+    <p class="paralelo-titulo">Para conectar con tu propia vida</p>
+    <p>¿Te ha pasado que llegas al médico y te hablan en términos que no entiendes, con un tiempo que no alcanza, y firmas un consentimiento que nadie te explicó bien? <strong>Es el mismo mecanismo.</strong> El lenguaje técnico, el tiempo comprimido y el proceso formal que "cumple" pero no comunica. La exclusión del ciudadano de las decisiones sobre su territorio sigue la misma lógica que la exclusión del paciente de las decisiones sobre su propio cuerpo. En ambos casos, el saber vivido — el del pescador, el del enfermo — queda fuera del proceso formal que decide su destino.</p>
+  </div>
+</section>
+
+<!-- SECCIÓN III: TRANSFORMAR -->
+<section>
+  <div class="seccion-numero">III</div>
+  <p class="seccion-etiqueta">Transformar — ¿Qué puedes hacer?</p>
+  <h2>Conocer el mecanismo ya es el primer paso para desactivarlo.</h2>
+
+  <p>Freire sostenía que nombrar el mundo es el primer acto de transformarlo. Si ahora puedes ver cómo funciona la exclusión — el idioma, el tiempo, el laberinto legal, el árbitro capturado, la participación vacía — ya no puedes ser excluido de la misma manera sin advertirlo.</p>
+
+  <p>Estas son acciones concretas, para distintos niveles de implicación:</p>
+
+  <div class="acciones">
+    <div class="accion-item">
+      <div class="accion-icono">1</div>
+      <div class="accion-texto">
+        <strong>Infórmate y comparte</strong>
+        <span>Difundir este artículo ya es un acto político. El poder de los mecanismos de exclusión depende de que la gente no los nombre. Romper ese silencio importa.</span>
+      </div>
+    </div>
+    <div class="accion-item">
+      <div class="accion-icono">2</div>
+      <div class="accion-texto">
+        <strong>Participa en consultas públicas</strong>
+        <span>Cuando la Semarnat abre una consulta sobre un proyecto, cualquier persona puede presentar una opinión. No necesitas ser experto. Tu experiencia como ciudadano y usuario del territorio tiene valor legal y político.</span>
+      </div>
+    </div>
+    <div class="accion-item">
+      <div class="accion-icono">3</div>
+      <div class="accion-texto">
+        <strong>Denuncia ante la Profepa</strong>
+        <span>Si detectas obras sin permiso o daño a ecosistemas, puedes presentar una denuncia ambiental ciudadana. La clausura de Mahahual en enero 2026 comenzó con una denuncia ciudadana presentada el 28 de enero.</span>
+      </div>
+    </div>
+    <div class="accion-item">
+      <div class="accion-icono">4</div>
+      <div class="accion-texto">
+        <strong>Respalda a organizaciones locales</strong>
+        <span>DMAS, Greenpeace México y Sélvame Mx hacen el trabajo técnico-legal que las comunidades no pueden hacer solas. Una firma, una difusión, un donativo — todo suma.</span>
+      </div>
+    </div>
+    <div class="accion-item">
+      <div class="accion-icono">5</div>
+      <div class="accion-texto">
+        <strong>Pregunta quién decide y con qué intereses</strong>
+        <span>En cualquier proyecto grande en tu comunidad: ¿quién aprobó el cambio de uso de suelo? ¿Cuánto tardó? ¿Hubo consulta previa real? ¿Alguien pasó del gobierno a la empresa? Las preguntas correctas son más poderosas que las respuestas.</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- CIERRE -->
+<div class="cierre">
+  <h2>El manglar no habla.<br><em>Nosotros sí podemos.</em></h2>
+  <p>El Arrecife Mesoamericano tardó miles de años en formarse. Un tobogán de 60 metros tarda meses en construirse. La pregunta que Mahahual le hace a todo México es simple: ¿quién decide qué se destruye y qué se conserva? ¿Y quién tiene derecho a estar en esa conversación?</p>
+  <p>La respuesta debería ser: todos. Pero para que eso sea real, hay que entender cómo funciona la exclusión — y negarse a seguir siendo excluidos.</p>
+  <p class="cierre-firma">Artículo de circulación libre · Mayo 2026 · Comparte sin restricciones</p>
+</div>
+
+<!-- REFERENCIAS -->
+<div class="referencias">
+  <h2>Fuentes y referencias</h2>
+  <p class="ref-categoria">Marco teórico</p>
+
+  <div class="ref-item">Freire, P. (1970). <em>Pedagogía del oprimido.</em> Montevideo: Tierra Nueva / México: Siglo XXI Editores. [Conceptos de participación auténtica, cultura del silencio, praxis y conscientización]</div>
+  <div class="ref-item">Bourdieu, P. (1980). <em>Le sens pratique.</em> París: Minuit. [Conceptos de capital cultural, campo y habitus aplicados al análisis del proceso de exclusión]</div>
+  <div class="ref-item">Arnstein, S. R. (1969). "A Ladder of Citizen Participation." <em>Journal of the American Planning Association</em>, 35(4), 216-224. [Tipología de participación ciudadana: de la manipulación al poder ciudadano real. Base conceptual del Mecanismo 5]</div>
+
+  <p class="ref-categoria">Caso Mahahual — fuentes periodísticas verificadas</p>
+
+  <div class="ref-item">Pie de Página (16 mayo 2026). "Royal Caribbean avanza en Mahahual mientras Semarnat define la autorización ambiental." <a href="https://piedepagina.mx/royal-caribbean-avanza-en-mahahual-mientras-semarnat-define-la-autorizacion-ambiental/" target="_blank">piedepagina.mx</a></div>
+  <div class="ref-item">El Financiero (18 dic. 2025). "Megaproyecto de Royal Caribbean, con daños a flora y fauna: MIA." <a href="https://www.elfinanciero.com.mx/empresas/2025/12/18/megaproyecto-de-royal-caribbean-con-danos-a-flora-y-fauna-mia/" target="_blank">elfinanciero.com.mx</a></div>
+  <div class="ref-item">Expansión Política (5 mayo 2026). "Tras resolución, proyecto Perfect Day reabre debate ambiental y legal en Mahahual." <a href="https://politica.expansion.mx/mexico/2026/05/05/demanda-perfect-day-reabre-debate-ambiental-legal-mahahual" target="_blank">expansion.mx</a></div>
+  <div class="ref-item">Royal Caribbean Press Center (29 ago. 2025). "Royal Caribbean nombra al mexicano Ari Adler Brotman como presidente México." Comunicado oficial de la empresa. Confirma su cargo previo como director del IDEFIN (Instituto para el Desarrollo y Financiamiento de Quintana Roo) antes del nombramiento. <a href="https://www.royalcaribbeanpresscenter.com/press-release/1814/royal-caribbean-nombra-al-mexicano-ari-adler-brotman-como-presidente-meacutexico/" target="_blank">royalcaribbeanpresscenter.com</a></div>
+  <div class="ref-item">Milenio (18 mayo 2026). "¿Qué pasa en Mahahual y por qué hay protestas contra el proyecto Perfect Day? Cronología del caso." <a href="https://www.milenio.com/comunidad/caso-mahahual-cronologia-proyecto-perfect-day-quintana-roo" target="_blank">milenio.com</a></div>
+  <div class="ref-item">El Universal (2 feb. 2026). "Jueza frena proyecto de Royal Caribbean en Mahahual, Quintana Roo por riesgo ambiental." <a href="https://www.eluniversal.com.mx/estados/jueza-frena-proyecto-de-royal-caribbean-en-mahahual-bloquean-uso-de-suelo-por-riesgo-ambiental/" target="_blank">eluniversal.com.mx</a></div>
+
+  <p class="ref-categoria">Fuentes institucionales y de organizaciones civiles</p>
+
+  <div class="ref-item">Greenpeace México (feb. 2026). "10 datos más escandalosos de las MIAs de Perfect Day de Royal Caribbean." <a href="https://www.greenpeace.org/mexico/blog/62237/10-datos-mas-escandalosos-de-perfect-day/" target="_blank">greenpeace.org/mexico</a></div>
+  <div class="ref-item">Greenpeace México (mayo 2026). "El Caribe mexicano en la cuerda floja: el caso Perfect Day en Mahahual." <a href="https://www.greenpeace.org/mexico/blog/62970/el-caribe-mexicano-en-la-cuerda-floja/" target="_blank">greenpeace.org/mexico</a></div>
+  <div class="ref-item">Business & Human Rights Resource Centre. "México: Greenpeace pide a Semarnat negar permiso a megaproyecto de Royal Caribbean en Cozumel." <a href="https://www.business-humanrights.org/es/últimas-noticias/méxico-greenpeace-pide-a-semarnat-negar-permiso-a-megaproyecto-de-royal-caribbean-en-cozumel-por-impactos-ambientales/" target="_blank">business-humanrights.org</a></div>
+  <div class="ref-item">Semarnat (12 mayo 2026). Comunicado oficial sobre el estado de evaluación del proyecto Perfect Day Mahahual. [Accesible vía transparencia: tramites.semarnat.gob.mx]</div>
+  <div class="ref-item">Profepa (30 enero 2026). Comunicado de clausura de obras en predios del proyecto Perfect Day, Mahahual. [Citado en múltiples fuentes periodísticas verificadas arriba]</div>
+
+  <p class="ref-categoria">Antecedentes legales de Royal Caribbean</p>
+
+  <div class="ref-item">U.S. Securities and Exchange Commission (2 jun. 1998). Royal Caribbean Cruises Ltd., Form 6-K: comunicado de acuerdo con el Departamento de Justicia. <a href="https://www.sec.gov/Archives/edgar/data/0000884887/000095014498008022/0000950144-98-008022.txt" target="_blank">sec.gov</a></div>
+  <div class="ref-item">U.S. Securities and Exchange Commission (21 jul. 1999). Royal Caribbean Cruises Ltd., Form 6-K: acuerdo final con el DOJ tras investigación de cinco años. <a href="https://www.sec.gov/Archives/edgar/data/0000884887/000095014499009443/0000950144-99-009443.txt" target="_blank">sec.gov</a></div>
+  <div class="ref-item">Caribbean News Digital (5 nov. 2024). "Royal Caribbean enfrenta multa de $473,000 por violar regulaciones ambientales." <a href="https://www.caribbeannewsdigital.com/es/cruceros/royal-caribbean-enfrenta-multa-de-473000-por-violar-regulaciones-ambientales" target="_blank">caribbeannewsdigital.com</a></div>
+
+  <p class="ref-categoria">Marco legal mexicano citado</p>
+
+  <div class="ref-item">Ley General del Equilibrio Ecológico y la Protección al Ambiente (LGEEPA). Diario Oficial de la Federación, 28 enero 1988, con reformas. [Arts. 28-35 sobre evaluación de impacto ambiental]</div>
+  <div class="ref-item">Ley General de Vida Silvestre (LGVS). DOF, 3 julio 2000. [Art. 60 Ter sobre protección de manglares]</div>
+  <div class="ref-item">NOM-059-SEMARNAT-2010. Protección ambiental — especies nativas de México de flora y fauna silvestres. DOF, 30 diciembre 2010.</div>
+  <div class="ref-item">Constitución Política de los Estados Unidos Mexicanos. Art. 4°, párrafo 5: derecho a un medio ambiente sano.</div>
+</div>
+
+</body>
+</html>
